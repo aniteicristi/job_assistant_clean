@@ -15,7 +15,7 @@ class SplashPage extends ConsumerWidget {
     ref.listen(splashNotifierProvider, (previous, next) {
       if (next is AsyncData) {
         if (next.value case SplashAuthenticatedState()) {
-          HomeRoute().go(context);
+          CompaniesRoute().go(context);
         } else {
           LoginRoute().go(context);
         }

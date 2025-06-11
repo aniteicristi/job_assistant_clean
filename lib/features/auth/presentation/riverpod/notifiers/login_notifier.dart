@@ -1,6 +1,6 @@
 import 'package:job_assistant_clean/core/di/di_config.dart';
 import 'package:job_assistant_clean/features/auth/domain/usecases/login_usecase.dart';
-import 'package:job_assistant_clean/features/auth/presentation/providers/states/login_state.dart';
+import 'package:job_assistant_clean/features/auth/presentation/riverpod/states/login_state.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'login_notifier.g.dart';
