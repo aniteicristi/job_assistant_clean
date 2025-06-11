@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:job_assistant_clean/core/design/presentation/atoms/app_colors.dart';
-import 'package:job_assistant_clean/core/design/presentation/atoms/app_sizes.dart';
-import 'package:job_assistant_clean/core/design/presentation/atoms/app_text_styles.dart';
+import 'package:job_assistant_clean/core/design/presentation/components/atoms/app_colors.dart';
+import 'package:job_assistant_clean/core/design/presentation/components/atoms/app_sizes.dart';
+import 'package:job_assistant_clean/core/design/presentation/components/atoms/app_text_styles.dart';
 
 class ColorsFragment extends StatelessWidget {
   ColorsFragment({super.key});

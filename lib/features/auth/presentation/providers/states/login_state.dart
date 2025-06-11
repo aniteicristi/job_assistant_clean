@@ -1,0 +1,3 @@
+class LoginState {
+  const LoginState();
+}

@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:job_assistant_clean/core/design/presentation/atoms/app_colors.dart';
+import 'package:job_assistant_clean/core/design/presentation/components/atoms/app_colors.dart';
 import 'package:job_assistant_clean/core/routing/presentation/router_config.dart';
 import 'package:job_assistant_clean/core/di/di_config.dart';
 

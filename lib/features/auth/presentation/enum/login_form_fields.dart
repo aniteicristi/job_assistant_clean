@@ -1,0 +1,4 @@
+enum LoginFormFields {
+  email,
+  password,
+}
