@@ -36,6 +36,7 @@ class HomeScaffoldPage extends ConsumerWidget {
                 leading: const Icon(Icons.logout),
                 onTap: () {
                   homeNotifier.logout();
+                  Scaffold.of(context).closeDrawer();
                   LoginRoute().go(context);
                 },
               ),

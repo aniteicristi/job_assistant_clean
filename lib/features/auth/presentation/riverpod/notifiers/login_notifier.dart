@@ -17,7 +17,8 @@ class LoginNotifier extends _$LoginNotifier {
 
     if (error != null) {
       state = AsyncValue.error(error, StackTrace.current);
+    } else {
+      state = AsyncValue.data(const LoginState());
     }
-    state = AsyncValue.data(const LoginState());
   }
 }

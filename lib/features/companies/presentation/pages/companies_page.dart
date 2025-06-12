@@ -1,15 +1,77 @@
 import 'package:flutter/material.dart';
-import 'package:job_assistant_clean/core/shared/presentation/components/work_in_progress_placeholder.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:job_assistant_clean/core/design/presentation/components/atoms/app_sizes.dart';
+import 'package:job_assistant_clean/core/shared/presentation/components/no_data.dart';
+import 'package:job_assistant_clean/core/shared/presentation/components/scroll_end_listener.dart';
+import 'package:job_assistant_clean/features/companies/presentation/components/company_loading_widget.dart';
+import 'package:job_assistant_clean/features/companies/presentation/components/company_profile_widget.dart';
+import 'package:job_assistant_clean/features/companies/presentation/riverpod/notifiers/companies_list_notifier.dart';
 
-class CompaniesPage extends StatelessWidget {
+class CompaniesPage extends ConsumerWidget {
   const CompaniesPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(companyListNotifierProvider);
+
     return Scaffold(
       appBar: AppBar(title: const Text('Companies')),
       drawer: Scaffold.of(context).widget.drawer,
-      body: const Center(child: WorkInProgressPlaceholder()),
+      body: state.when(
+        data: (data) {
+          if (data.companies.isEmpty) {
+            return const Center(child: NoData());
+          }
+          return Padding(
+            padding: const EdgeInsets.only(
+              left: AppSizes.base,
+              right: AppSizes.base,
+              top: AppSizes.base,
+            ),
+            child: ScrollEndListener(
+              onReachEnd: ref
+                  .read(companyListNotifierProvider.notifier)
+                  .nextPage,
+              child: ListView.builder(
+                physics: const AlwaysScrollableScrollPhysics(
+                  parent: BouncingScrollPhysics(),
+                ),
+                itemCount: data.companies.length + 1,
+                itemBuilder: (context, index) {
+                  if (data.companies.length <= index) {
+                    if (!data.pageMeta.hasAllPages) {
+                      return const Padding(
+                        padding: EdgeInsets.symmetric(vertical: AppSizes.lg),
+                        child: Center(child: CompanyLoadingWidget()),
+                      );
+                    } else {
+                      return Container();
+                    }
+                  }
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: AppSizes.base),
+                    child: CompanyProfileWidget(
+                      company: data.companies[index],
+                      onPressed: () {},
+                    ),
+                  );
+                },
+              ),
+            ),
+          );
+        },
+        error: (error, stackTrace) => Center(child: Text(error.toString())),
+        loading: () => const Center(
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: AppSizes.base,
+              right: AppSizes.base,
+              top: AppSizes.base,
+            ),
+            child: CompanyLoadingWidget(count: 3),
+          ),
+        ),
+      ),
     );
   }
 }

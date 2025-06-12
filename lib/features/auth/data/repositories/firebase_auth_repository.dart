@@ -28,9 +28,9 @@ class FirebaseAuthRepository implements AuthRepository {
         return success(AuthenticatedStatusEntity());
       }
 
-      return error(UnknownAuthenticationError());
+      return failure(UnknownAuthenticationError());
     } on FirebaseAuthException catch (e) {
-      return error(FirebaseAuthErrorType.fromCode(e.code).toAppError());
+      return failure(FirebaseAuthErrorType.fromCode(e.code).toAppError());
     }
   }
 
@@ -46,7 +46,7 @@ class FirebaseAuthRepository implements AuthRepository {
       );
       return successEmpty();
     } on FirebaseAuthException catch (e) {
-      return error(FirebaseAuthErrorType.fromCode(e.code).toAppError());
+      return failure(FirebaseAuthErrorType.fromCode(e.code).toAppError());
     }
   }
 

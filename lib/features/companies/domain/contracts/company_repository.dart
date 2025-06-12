@@ -1,0 +1,17 @@
+import 'package:job_assistant_clean/core/shared/domain/entities/pagination_metadata_entity.dart';
+import 'package:job_assistant_clean/core/shared/domain/entities/result.dart';
+import 'package:job_assistant_clean/core/shared/domain/errors/app_error.dart';
+import 'package:job_assistant_clean/features/companies/domain/entities/company_entity.dart';
+
+typedef GetCompaniesPageResult =
+    Result<(List<CompanyEntity>, PageMetadataEntity), AppError>;
+
+typedef GetCompanyByIdResult = Result<CompanyEntity, AppError>;
+
+abstract class CompanyRepository {
+  Future<GetCompaniesPageResult> getCompaniesPage(
+    PageMetadataEntity? paginationMetadata,
+  );
+
+  Future<GetCompanyByIdResult> getCompanyById(String id);
+}
