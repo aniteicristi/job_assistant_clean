@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:injectable/injectable.dart';
 import 'package:job_assistant_clean/core/shared/data/models/firebase_page_metadata_model.dart';
 import 'package:job_assistant_clean/core/shared/domain/entities/result.dart';
 import 'package:job_assistant_clean/core/shared/domain/errors/unknown_entity_error.dart';
@@ -6,6 +7,7 @@ import 'package:job_assistant_clean/features/companies/data/models/company_model
 import 'package:job_assistant_clean/features/companies/domain/contracts/company_repository.dart';
 import 'package:job_assistant_clean/features/companies/domain/entities/company_entity.dart';
 
+@Singleton(as: CompanyRepository)
 class FirebaseCompanyRepository extends CompanyRepository {
   FirebaseCompanyRepository()
     : _companiesCollection = FirebaseFirestore.instance
@@ -28,19 +30,24 @@ class FirebaseCompanyRepository extends CompanyRepository {
       final FirebasePageMetadataModel pageMeta =
           paginationMetadata ?? FirebasePageMetadataModel.first(pageSize);
 
+      if (pageMeta.hasAllPages) {
+        return success(([], pageMeta));
+      }
+
       final query = pageMeta.lastDocument != null
           ? _companiesCollection.startAfterDocument(pageMeta.lastDocument!)
           : _companiesCollection;
 
       final result = await query.limit(pageMeta.pageSize).get();
 
-      if (result.docs.isEmpty) {
-        return success(([], pageMeta.last()));
-      }
+      final nextPageMeta =
+          result.docs.isEmpty || result.docs.length < pageMeta.pageSize
+          ? pageMeta.last()
+          : pageMeta.next(result.docs.last);
 
       return success((
         result.docs.map((doc) => doc.data().toEntity()).toList(),
-        pageMeta.next(result.docs.last),
+        nextPageMeta,
       ));
     } catch (e) {
       return failure(UnknownEntityError('Invalid pagination metadata'));

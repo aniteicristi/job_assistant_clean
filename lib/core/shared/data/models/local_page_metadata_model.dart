@@ -20,7 +20,8 @@ class LocalPageMetadataModel extends PageMetadataEntity {
   factory LocalPageMetadataModel.first(int pageSize) =>
       LocalPageMetadataModel(page: 0, pageSize: pageSize, hasAllPages: false);
 
-  LocalPageMetadataModel next() => copyWith(page: page + 1);
+  LocalPageMetadataModel next() =>
+      copyWith(page: page + 1, hasAllPages: page + 1 >= 2);
 
   @override
   bool get hasAllPages => _hasAllPages;

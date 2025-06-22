@@ -23,14 +23,20 @@ import 'package:job_assistant_clean/features/auth/domain/usecases/login_usecase.
     as _i559;
 import 'package:job_assistant_clean/features/auth/domain/usecases/sign_out_usecase.dart'
     as _i123;
-import 'package:job_assistant_clean/features/companies/data/repositories/local_company_repository.dart'
-    as _i652;
+import 'package:job_assistant_clean/features/companies/data/repositories/firebase_company_repository.dart'
+    as _i659;
 import 'package:job_assistant_clean/features/companies/domain/contracts/company_repository.dart'
     as _i566;
 import 'package:job_assistant_clean/features/companies/domain/usecases/get_companies_usecase.dart'
     as _i28;
 import 'package:job_assistant_clean/features/companies/domain/usecases/get_company_usecase.dart'
     as _i256;
+import 'package:job_assistant_clean/features/companies/domain/usecases/get_is_favorite.dart'
+    as _i551;
+import 'package:job_assistant_clean/features/profile/domain/contracts/favorite_repository.dart'
+    as _i697;
+import 'package:job_assistant_clean/features/profile/domain/contracts/profile_repository.dart'
+    as _i669;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -40,9 +46,15 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     gh.singleton<_i216.AppRouterConfig>(() => _i216.AppRouterConfig());
+    gh.factory<_i551.GetIsFavoriteUsecase>(
+      () => _i551.GetIsFavoriteUsecase(
+        gh<_i697.FavoriteRepository>(),
+        gh<_i669.ProfileRepository>(),
+      ),
+    );
     gh.singleton<_i546.AuthRepository>(() => _i413.FirebaseAuthRepository());
     gh.singleton<_i566.CompanyRepository>(
-      () => _i652.CompanyRepositoryLocalMemory(),
+      () => _i659.FirebaseCompanyRepository(),
     );
     gh.factory<_i559.SignInUsecase>(
       () => _i559.SignInUsecase(gh<_i546.AuthRepository>()),

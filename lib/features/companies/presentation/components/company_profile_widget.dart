@@ -28,29 +28,26 @@ class CompanyProfileWidget extends ConsumerWidget {
         children: [
           if (company.logoUrl != null)
             Skeleton.leaf(
-              child: Hero(
-                tag: Key('company_logo_hero_${company.id}'),
-                child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(AppSizes.sm),
-                    ),
-                    border: Border.all(color: Colors.black87),
-                    color: company.logoDark ? Colors.black87 : Colors.white,
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.all(
+                    Radius.circular(AppSizes.sm),
                   ),
-                  padding: const EdgeInsets.all(AppSizes.md),
-                  child: Center(
-                    child: company.logoUrl!.startsWith('http')
-                        ? SvgPicture.network(
-                            company.logoUrl!,
-                            width: double.infinity,
-                            height: AppSizes.xxl,
-                          )
-                        : const SizedBox(
-                            height: AppSizes.xxl,
-                            width: double.infinity,
-                          ),
-                  ),
+                  border: Border.all(color: Colors.black87),
+                  color: company.logoDark ? Colors.black87 : Colors.white,
+                ),
+                padding: const EdgeInsets.all(AppSizes.md),
+                child: Center(
+                  child: company.logoUrl!.startsWith('http')
+                      ? SvgPicture.network(
+                          company.logoUrl!,
+                          width: double.infinity,
+                          height: AppSizes.xxl,
+                        )
+                      : const SizedBox(
+                          height: AppSizes.xxl,
+                          width: double.infinity,
+                        ),
                 ),
               ),
             ),
@@ -144,7 +141,6 @@ class CompanyProfileWidget extends ConsumerWidget {
               ],
             ),
           ),
-          const Divider(color: Colors.black12),
         ],
       ),
     );
