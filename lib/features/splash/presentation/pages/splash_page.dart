@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:job_assistant_clean/core/design/presentation/components/atoms/app_sizes.dart';
-import 'package:job_assistant_clean/core/routing/presentation/app_routes.dart';
+import 'package:job_assistant_clean/features/companies/presentation/routes/companies_route.dart';
+import 'package:job_assistant_clean/features/login/presentation/routes/login_route.dart';
 import 'package:job_assistant_clean/features/splash/presentation/providers/notifiers/splash_notifier.dart';
 import 'package:job_assistant_clean/features/splash/presentation/providers/state/splash_state.dart';
 

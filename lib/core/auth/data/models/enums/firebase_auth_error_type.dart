@@ -1,5 +1,5 @@
 import 'package:job_assistant_clean/core/shared/domain/errors/app_error.dart';
-import 'package:job_assistant_clean/features/auth/domain/entities/auth_errors.dart';
+import 'package:job_assistant_clean/core/auth/domain/entities/auth_errors.dart';
 
 enum FirebaseAuthErrorType {
   userNotFound('user-not-found'),

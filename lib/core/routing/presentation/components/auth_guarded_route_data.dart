@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:job_assistant_clean/core/di/di_config.dart';
-import 'package:job_assistant_clean/core/routing/presentation/app_routes.dart';
-import 'package:job_assistant_clean/features/auth/domain/usecases/is_signed_in_usecase.dart';
+import 'package:job_assistant_clean/core/auth/domain/usecases/is_signed_in_usecase.dart';
+import 'package:job_assistant_clean/features/login/presentation/routes/login_route.dart';
 
 mixin AuthGuardedRouteData on GoRouteData {
   @override
