@@ -1,4 +1,4 @@
-import 'package:job_assistant_clean/core/di/di_config.dart';
+import 'package:job_assistant_clean/app/mobile/di/di_config.dart';
 import 'package:job_assistant_clean/features/companies/domain/usecases/get_companies_usecase.dart';
 import 'package:job_assistant_clean/features/companies/presentation/riverpod/state/company_list_state.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';

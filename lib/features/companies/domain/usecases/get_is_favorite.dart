@@ -1,9 +1,7 @@
-import 'package:injectable/injectable.dart';
 import 'package:job_assistant_clean/features/companies/domain/entities/company_entity.dart';
 import 'package:job_assistant_clean/features/profile/domain/contracts/favorite_repository.dart';
 import 'package:job_assistant_clean/features/profile/domain/contracts/profile_repository.dart';
 
-@injectable
 class GetIsFavoriteUsecase {
   GetIsFavoriteUsecase(this.favoriteRepository, this.profileRepository);
 

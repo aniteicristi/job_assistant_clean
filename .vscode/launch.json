@@ -6,21 +6,10 @@
     "configurations": [
     
         {
-            "name": "job_assistant_clean",
-            "request": "launch",
-            "type": "dart"
-        },
-        {
-            "name": "job_assistant_clean (profile mode)",
+            "name": "Job Assistant Debug",
             "request": "launch",
             "type": "dart",
-            "flutterMode": "profile"
-        },
-        {
-            "name": "job_assistant_clean (release mode)",
-            "request": "launch",
-            "type": "dart",
-            "flutterMode": "release"
+            "program": "lib/core/mobile/main.dart"
         }
     ]
 }

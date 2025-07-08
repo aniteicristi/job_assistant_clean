@@ -1,9 +1,7 @@
-import 'package:injectable/injectable.dart';
 import 'package:job_assistant_clean/core/shared/domain/entities/result.dart';
 import 'package:job_assistant_clean/core/shared/domain/errors/app_error.dart';
 import 'package:job_assistant_clean/core/auth/domain/contracts/auth_repository.dart';
 
-@injectable
 class SignInUsecase {
   SignInUsecase(this.authRepository);
 

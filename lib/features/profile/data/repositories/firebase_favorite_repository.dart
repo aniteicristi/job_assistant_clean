@@ -2,9 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:job_assistant_clean/features/companies/domain/entities/company_entity.dart';
 import 'package:job_assistant_clean/features/profile/data/models/profile_model.dart';
 import 'package:job_assistant_clean/features/profile/domain/contracts/favorite_repository.dart';
-import 'package:injectable/injectable.dart';
 
-@Singleton(as: FavoriteRepository)
 class FirebaseFavoriteRepository extends FavoriteRepository {
   FirebaseFavoriteRepository()
     : _profileCollection = FirebaseFirestore.instance
