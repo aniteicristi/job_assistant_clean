@@ -10,17 +10,8 @@ class _SplashLogoLoading extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         spacing: AppSizes.md,
         children: [
-          Icon(
-            Icons.school,
-            size: AppSizes.xl,
-          ),
-          Text(
-            'Tutoring App',
-            style: TextStyle(
-              fontWeight: FontWeight.w700,
-              fontSize: AppSizes.lg,
-            ),
-          ),
+          Icon(Icons.work_outline, size: AppSizes.xl),
+          Text('Job Assistant', style: AppTextStyles.titleLarge),
           CircularProgressIndicator(),
         ],
       ),

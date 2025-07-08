@@ -1,21 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:job_assistant_clean/app/mobile/di/di_config.dart';
+import 'package:job_assistant_clean/app/mobile/presentation/routing/app_router.dart';
 import 'package:job_assistant_clean/core/design/presentation/components/atoms/app_colors.dart';
-import 'package:job_assistant_clean/app/mobile/presentation/routing/providers/router_provider.dart';
 
-class App extends ConsumerWidget {
+class App extends StatelessWidget {
   const App({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final router = ref.watch(routerProvider);
-
-    return MaterialApp.router(
-      routerConfig: router,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: AppColors.brand,
-          dynamicSchemeVariant: DynamicSchemeVariant.vibrant,
+  Widget build(BuildContext context) {
+    return ProviderScope(
+      child: MaterialApp.router(
+        routerConfig: getIt<MobileAppRouter>().router,
+        theme: ThemeData(
+          colorScheme: ColorScheme.light(primary: AppColors.brand),
         ),
       ),
     );

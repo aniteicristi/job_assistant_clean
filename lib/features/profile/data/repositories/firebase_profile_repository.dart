@@ -6,8 +6,8 @@ import 'package:job_assistant_clean/features/profile/data/models/profile_model.d
 import 'package:job_assistant_clean/features/profile/domain/contracts/profile_repository.dart';
 
 class FirebaseProfileRepository extends ProfileRepository {
-  FirebaseProfileRepository()
-    : _profileCollection = FirebaseFirestore.instance
+  FirebaseProfileRepository(this.firestore)
+    : _profileCollection = firestore
           .collection('profile')
           .withConverter(
             fromFirestore: (snapshot, _) =>
@@ -15,6 +15,7 @@ class FirebaseProfileRepository extends ProfileRepository {
             toFirestore: (ProfileModel model, _) => model.toJson(),
           );
 
+  final FirebaseFirestore firestore;
   final CollectionReference<ProfileModel> _profileCollection;
 
   @override

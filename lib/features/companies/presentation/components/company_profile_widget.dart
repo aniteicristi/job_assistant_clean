@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:job_assistant_clean/core/design/presentation/components/atoms/app_sizes.dart';
 import 'package:job_assistant_clean/features/companies/domain/entities/company_entity.dart';
-import 'package:job_assistant_clean/features/companies/presentation/components/favorite_button.dart';
+import 'package:job_assistant_clean/features/favorites/presentation/components/favorite_button.dart';
 
 import 'package:skeletonizer/skeletonizer.dart';
 

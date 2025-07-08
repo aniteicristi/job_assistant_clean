@@ -10,6 +10,7 @@ class SplashNotifier extends _$SplashNotifier {
   @override
   Future<SplashState> build() async {
     final isSignedIn = getIt<IsSignedInUsecase>().call();
+    await Future.delayed(const Duration(seconds: 2));
 
     if (isSignedIn) {
       return const SplashAuthenticatedState();

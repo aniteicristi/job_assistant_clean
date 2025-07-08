@@ -9,7 +9,7 @@
             "name": "Job Assistant Debug",
             "request": "launch",
             "type": "dart",
-            "program": "lib/core/mobile/main.dart"
+            "program": "lib/app/mobile/main.dart"
         }
     ]
 }

@@ -7,7 +7,13 @@ part 'home_notifier.g.dart';
 @riverpod
 class HomeNotifier extends _$HomeNotifier {
   @override
-  void build() {}
+  int build() {
+    return 0;
+  }
+
+  void setIndex(int index) {
+    state = index;
+  }
 
   void logout() {
     getIt<SignOutUsecase>().call();

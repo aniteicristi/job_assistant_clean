@@ -7,14 +7,16 @@ import 'package:job_assistant_clean/features/companies/domain/contracts/company_
 import 'package:job_assistant_clean/features/companies/domain/entities/company_entity.dart';
 
 class FirebaseCompanyRepository extends CompanyRepository {
-  FirebaseCompanyRepository()
-    : _companiesCollection = FirebaseFirestore.instance
+  FirebaseCompanyRepository(this.firestore)
+    : _companiesCollection = firestore
           .collection('companies')
           .withConverter(
             fromFirestore: (snapshot, _) =>
                 CompanyModel.fromJson(snapshot.data()!),
             toFirestore: (CompanyModel model, _) => model.toJson(),
           );
+
+  final FirebaseFirestore firestore;
 
   final CollectionReference<CompanyModel> _companiesCollection;
 
