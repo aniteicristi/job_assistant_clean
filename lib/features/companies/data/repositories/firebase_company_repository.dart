@@ -71,4 +71,15 @@ class FirebaseCompanyRepository extends CompanyRepository {
       return failure(UnknownEntityError('Failed to fetch company'));
     }
   }
+
+  @override
+  Future<GetCompaniesByIdsResult> getCompaniesByIds(List<String> ids) async {
+    try {
+      final docs = await _companiesCollection.where('id', whereIn: ids).get();
+
+      return success(docs.docs.map((doc) => doc.data().toEntity()).toList());
+    } catch (e) {
+      return failure(UnknownEntityError('Failed to fetch companies'));
+    }
+  }
 }

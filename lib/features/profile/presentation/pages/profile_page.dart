@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:job_assistant_clean/core/design/presentation/components/atoms/app_colors.dart';
 import 'package:job_assistant_clean/core/design/presentation/components/atoms/app_sizes.dart';
 import 'package:job_assistant_clean/core/design/presentation/components/atoms/app_text_styles.dart';
+import 'package:job_assistant_clean/features/companies/presentation/fragments/favorite_companies_fragment.dart';
 import 'package:job_assistant_clean/features/profile/presentation/riverpod/notifier/profile_notifier.dart';
 
 class ProfilePage extends ConsumerWidget {
@@ -19,7 +20,6 @@ class ProfilePage extends ConsumerWidget {
         data: (data) => Padding(
           padding: const EdgeInsets.all(AppSizes.base),
           child: Column(
-            spacing: AppSizes.md,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Center(
@@ -43,6 +43,8 @@ class ProfilePage extends ConsumerWidget {
                   style: AppTextStyles.bodyLarge,
                 ),
               ),
+              const FavoriteCompaniesFragment(),
+              const SizedBox(height: AppSizes.md),
               ElevatedButton(
                 onPressed: ref.read(profileNotifierProvider.notifier).logout,
                 style: ElevatedButton.styleFrom(

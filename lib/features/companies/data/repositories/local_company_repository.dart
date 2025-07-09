@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:dartx/dartx.dart';
 import 'package:job_assistant_clean/core/shared/data/models/local_page_metadata_model.dart';
 import 'package:job_assistant_clean/core/shared/domain/entities/result.dart';
@@ -36,7 +38,7 @@ class CompanyRepositoryLocalMemory extends CompanyRepository {
   final List<CompanyEntity> _companies = [
     for (final _ in List.generate(10, (i) => i))
       {
-        'id': '1',
+        'id': Random().nextInt(1000000).toString(),
         'name': 'Rebeldot',
         'address': 'Some address',
         'email': 'getintouch@rebeldot.com',
@@ -49,7 +51,7 @@ class CompanyRepositoryLocalMemory extends CompanyRepository {
   final List<Map<String, dynamic>> _companiesPageTwo = [
     for (final _ in List.generate(10, (i) => i))
       {
-        'id': '2',
+        'id': Random().nextInt(1000000).toString(),
         'name': 'Techquarter',
         'address': 'Some address',
         'email': 'someemail@techquarter.io',
@@ -61,4 +63,12 @@ class CompanyRepositoryLocalMemory extends CompanyRepository {
         'logo_dark': true,
       },
   ];
+
+  @override
+  Future<GetCompaniesByIdsResult> getCompaniesByIds(List<String> ids) async {
+    final companies = _companies
+        .where((company) => ids.contains(company.id))
+        .toList();
+    return success(companies);
+  }
 }

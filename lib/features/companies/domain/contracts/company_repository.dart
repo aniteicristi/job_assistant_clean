@@ -9,10 +9,14 @@ typedef GetCompaniesPageResult =
 
 typedef GetCompanyByIdResult = Result<CompanyEntity, AppError>;
 
+typedef GetCompaniesByIdsResult = Result<List<CompanyEntity>, AppError>;
+
 abstract class CompanyRepository implements Repository {
   Future<GetCompaniesPageResult> getCompaniesPage(
     PageMetadataEntity? paginationMetadata,
   );
 
   Future<GetCompanyByIdResult> getCompanyById(String id);
+
+  Future<GetCompaniesByIdsResult> getCompaniesByIds(List<String> ids);
 }

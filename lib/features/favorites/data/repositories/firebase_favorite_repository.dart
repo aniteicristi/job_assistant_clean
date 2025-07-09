@@ -1,4 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:job_assistant_clean/core/shared/domain/entities/result.dart';
+import 'package:job_assistant_clean/core/shared/domain/errors/app_error.dart';
 import 'package:job_assistant_clean/features/profile/data/models/profile_model.dart';
 import 'package:job_assistant_clean/features/favorites/domain/contracts/favorite_repository.dart';
 
@@ -50,5 +52,19 @@ class FirebaseFavoriteRepository extends FavoriteRepository {
     await _profileCollection.doc(userId).update({
       'favorites': newFavorites.toList(),
     });
+  }
+
+  @override
+  Future<GetFavoriteCompanyIdsResult> getFavoriteCompanyIds({
+    required String userId,
+  }) async {
+    try {
+      final profile = await _profileCollection.doc(userId).get();
+      final profileData = profile.data();
+
+      return success(profileData!.favorites);
+    } catch (e) {
+      return failure(AppError(e.toString()));
+    }
   }
 }

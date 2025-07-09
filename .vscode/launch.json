@@ -9,7 +9,10 @@
             "name": "Job Assistant Debug",
             "request": "launch",
             "type": "dart",
-            "program": "lib/app/mobile/main.dart"
+            "program": "lib/app/mobile/main.dart",
+            "args": [
+                "--dart-define-from-file=env/.dev.env"
+            ]
         }
     ]
 }

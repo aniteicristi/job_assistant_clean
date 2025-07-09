@@ -4,6 +4,7 @@ import 'package:job_assistant_clean/features/companies/data/repositories/local_c
 import 'package:job_assistant_clean/features/companies/domain/contracts/company_repository.dart';
 import 'package:job_assistant_clean/features/companies/domain/usecases/get_companies_usecase.dart';
 import 'package:job_assistant_clean/features/companies/domain/usecases/get_company_usecase.dart';
+import 'package:job_assistant_clean/features/companies/domain/usecases/get_favorite_companies.dart';
 
 @module
 abstract class CompaniesModule {
@@ -12,6 +13,9 @@ abstract class CompaniesModule {
 
   @injectable
   GetCompanyUsecase get getCompanyUsecase;
+
+  @injectable
+  GetFavoriteCompaniesUsecase get getFavoriteCompaniesUsecase;
 
   @Singleton(as: CompanyRepository)
   FirebaseCompanyRepository get firebaseCompanyRepository;
