@@ -23,7 +23,7 @@ class FirebaseAuthRepository implements AuthRepository {
       );
 
       if (userCredential.user != null) {
-        return success(AuthenticatedStatusEntity());
+        return success(AuthenticatedStatusEntity(userCredential.user!.uid));
       }
 
       return failure(UnknownAuthenticationError());
@@ -54,6 +54,6 @@ class FirebaseAuthRepository implements AuthRepository {
   @override
   AuthenticationStatusEntity authenticationStatus() =>
       _firebaseAuth.currentUser != null
-      ? AuthenticatedStatusEntity()
+      ? AuthenticatedStatusEntity(_firebaseAuth.currentUser!.uid)
       : UnauthenticatedStatusEntity();
 }

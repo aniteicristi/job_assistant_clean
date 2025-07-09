@@ -1,5 +1,26 @@
-class AuthenticationStatusEntity {}
+abstract class AuthenticationStatusEntity {
+  const AuthenticationStatusEntity();
 
-class UnauthenticatedStatusEntity extends AuthenticationStatusEntity {}
+  bool get isAuthenticated;
+  bool get isUnauthenticated;
+}
 
-class AuthenticatedStatusEntity extends AuthenticationStatusEntity {}
+class UnauthenticatedStatusEntity extends AuthenticationStatusEntity {
+  @override
+  bool get isAuthenticated => false;
+
+  @override
+  bool get isUnauthenticated => true;
+}
+
+class AuthenticatedStatusEntity extends AuthenticationStatusEntity {
+  AuthenticatedStatusEntity(this.userId);
+
+  final String userId;
+
+  @override
+  bool get isAuthenticated => true;
+
+  @override
+  bool get isUnauthenticated => false;
+}

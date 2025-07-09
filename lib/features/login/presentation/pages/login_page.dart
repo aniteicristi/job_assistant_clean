@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:job_assistant_clean/core/design/presentation/components/atoms/app_sizes.dart';
 import 'package:job_assistant_clean/core/shared/domain/errors/app_error.dart';
+import 'package:job_assistant_clean/core/shared/util/extensions/cast_as_extension.dart';
 import 'package:job_assistant_clean/features/companies/presentation/routes/companies_route.dart';
 import 'package:job_assistant_clean/features/login/presentation/enum/login_form_fields.dart';
 import 'package:job_assistant_clean/features/login/presentation/riverpod/notifiers/login_notifier.dart';
@@ -56,7 +57,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   ),
                   if (state.hasError)
                     Text(
-                      (state.error as AppError).message ?? 'Error',
+                      state.error?.as<AppError>()?.message ?? 'Error',
                       style: const TextStyle(color: Colors.red),
                     ),
                   ElevatedButton(

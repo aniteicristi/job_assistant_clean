@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:job_assistant_clean/features/profile/data/models/profile_model.dart';
-import 'package:job_assistant_clean/features/favorites/domain/contracts/favorite_repository_contract.dart';
+import 'package:job_assistant_clean/features/favorites/domain/contracts/favorite_repository.dart';
 
 class FirebaseFavoriteRepository extends FavoriteRepository {
   FirebaseFavoriteRepository(this.firestore)
