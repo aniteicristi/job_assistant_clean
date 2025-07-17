@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:job_assistant_clean/core/design/presentation/components/atoms/app_sizes.dart';
 import 'package:job_assistant_clean/features/companies/domain/entities/company_entity.dart';
+import 'package:job_assistant_clean/features/companies/domain/entities/enum/company_size.dart';
 import 'package:job_assistant_clean/features/favorites/presentation/components/favorite_button.dart';
 
 import 'package:skeletonizer/skeletonizer.dart';
@@ -16,6 +17,14 @@ class CompanyProfileWidget extends ConsumerWidget {
 
   final CompanyEntity company;
   final VoidCallback? onPressed;
+
+  String formatCompanySize(CompanySizeEntity size) => switch (size) {
+    CompanySizeEntity.oneToTen => '1 - 10',
+    CompanySizeEntity.tenToFifty => '10 - 50',
+    CompanySizeEntity.fiftyToTwoHundred => '50 - 200',
+    CompanySizeEntity.twoHundredToFiveHundred => '200 - 500',
+    CompanySizeEntity.overFiveHundred => '500+',
+  };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -118,7 +127,7 @@ class CompanyProfileWidget extends ConsumerWidget {
                           ),
                         ),
                         TextSpan(
-                          text: company.size!.formatted,
+                          text: formatCompanySize(company.size!),
                           style: const TextStyle(
                             color: Colors.black,
                             fontSize: AppSizes.base,
