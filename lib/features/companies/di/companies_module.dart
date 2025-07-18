@@ -20,6 +20,6 @@ abstract class CompaniesModule {
   @Singleton(as: CompanyRepository)
   FirebaseCompanyRepository get firebaseCompanyRepository;
 
-  @Singleton()
+  @singleton
   CompanyRepositoryLocalMemory get localCompanyRepository;
 }

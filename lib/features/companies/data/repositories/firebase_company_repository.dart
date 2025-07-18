@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:job_assistant_clean/core/shared/data/models/firebase_page_metadata_model.dart';
+import 'package:job_assistant_clean/core/shared/domain/entities/page.dart';
 import 'package:job_assistant_clean/core/shared/domain/entities/result.dart';
 import 'package:job_assistant_clean/core/shared/domain/errors/unknown_entity_error.dart';
 import 'package:job_assistant_clean/features/companies/data/models/company_model.dart';
@@ -31,7 +32,7 @@ class FirebaseCompanyRepository extends CompanyRepository {
           paginationMetadata ?? FirebasePageMetadataModel.first(pageSize);
 
       if (pageMeta.hasAllPages) {
-        return success(([], pageMeta));
+        return success(Page.empty(pageMeta));
       }
 
       final query = pageMeta.lastDocument != null
@@ -45,10 +46,12 @@ class FirebaseCompanyRepository extends CompanyRepository {
           ? pageMeta.last()
           : pageMeta.next(result.docs.last);
 
-      return success((
-        result.docs.map((doc) => doc.data().toEntity()).toList(),
-        nextPageMeta,
-      ));
+      return success(
+        Page(
+          entities: result.docs.map((doc) => doc.data().toEntity()).toList(),
+          meta: nextPageMeta,
+        ),
+      );
     } catch (e) {
       return failure(UnknownEntityError('Invalid pagination metadata'));
     }

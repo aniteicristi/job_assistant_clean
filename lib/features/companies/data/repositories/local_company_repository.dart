@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:dartx/dartx.dart';
 import 'package:job_assistant_clean/core/shared/data/models/local_page_metadata_model.dart';
+import 'package:job_assistant_clean/core/shared/domain/entities/page.dart';
 import 'package:job_assistant_clean/core/shared/domain/entities/result.dart';
 import 'package:job_assistant_clean/features/companies/data/models/company_model.dart';
 import 'package:job_assistant_clean/features/companies/domain/contracts/company_repository.dart';
@@ -26,7 +27,7 @@ class CompanyRepositoryLocalMemory extends CompanyRepository {
       _ => [],
     };
 
-    return success((companies, pageMeta));
+    return success(Page(entities: companies, meta: pageMeta));
   }
 
   @override

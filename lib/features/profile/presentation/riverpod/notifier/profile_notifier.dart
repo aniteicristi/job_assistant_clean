@@ -2,8 +2,8 @@ import 'package:job_assistant_clean/app/mobile/presentation/routing/providers/ro
 import 'package:job_assistant_clean/core/auth/domain/usecases/sign_out_usecase.dart';
 import 'package:job_assistant_clean/core/shared/di/ref_inject.dart';
 import 'package:job_assistant_clean/features/login/presentation/routing/login_route.dart';
-import 'package:job_assistant_clean/features/profile/domain/entities/profile_entity.dart';
 import 'package:job_assistant_clean/features/profile/domain/usecase/get_profile_usecase.dart';
+import 'package:job_assistant_clean/features/profile/presentation/riverpod/states/profile_state.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'profile_notifier.g.dart';
@@ -23,10 +23,4 @@ class ProfileNotifier extends _$ProfileNotifier {
     ref.usecase<SignOutUsecase>()();
     ref.read(routerProvider).go(LoginRoute().location);
   }
-}
-
-class ProfileState {
-  ProfileState({required this.profile});
-
-  final ProfileEntity profile;
 }

@@ -14,6 +14,7 @@ class CompaniesPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(companyListNotifierProvider);
+    final notifier = ref.read(companyListNotifierProvider.notifier);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Companies')),
@@ -31,9 +32,7 @@ class CompaniesPage extends ConsumerWidget {
               top: AppSizes.base,
             ),
             child: ScrollEndListener(
-              onReachEnd: ref
-                  .read(companyListNotifierProvider.notifier)
-                  .nextPage,
+              onReachEnd: notifier.nextPage,
               child: RefreshIndicator(
                 onRefresh: () =>
                     ref.refresh(companyListNotifierProvider.future),
@@ -48,7 +47,7 @@ class CompaniesPage extends ConsumerWidget {
                   itemCount: data.companies.length + 1,
                   itemBuilder: (context, index) {
                     if (data.companies.length <= index) {
-                      if (!data.pageMeta.hasAllPages) {
+                      if (!data.hasAllPages) {
                         return const Padding(
                           padding: EdgeInsets.symmetric(vertical: AppSizes.lg),
                           child: Center(child: CompanyLoadingWidget()),

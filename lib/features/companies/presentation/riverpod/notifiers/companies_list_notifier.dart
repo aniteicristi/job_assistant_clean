@@ -13,27 +13,21 @@ class CompanyListNotifier extends _$CompanyListNotifier {
     if (error != null) {
       throw error;
     }
-    final (companies, pageMeta) = result!;
-    return CompanyListState(companies: companies, pageMeta: pageMeta);
+    return CompanyListState(pages: [result!]);
   }
 
   Future<void> nextPage() async {
     final currentState = await future;
     final (result, error) = await ref.usecase<GetCompaniesUsecase>()(
-      currentState.pageMeta,
+      currentState.pages.lastOrNull?.meta,
     );
 
     if (error != null) {
       return;
     }
 
-    final (companies, pageMeta) = result!;
-
     state = AsyncData(
-      currentState.copyWith(
-        companies: [...currentState.companies, ...companies],
-        pageMeta: pageMeta,
-      ),
+      currentState.copyWith(pages: [...currentState.pages, result!]),
     );
   }
 }
