@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:job_assistant_clean/features/home/presentation/routing/home_route.dart';
-import 'package:job_assistant_clean/features/login/presentation/routing/login_route.dart';
-import 'package:job_assistant_clean/features/splash/presentation/routing/splash_route.dart';
 
 class MobileAppRouter {
-  final GoRouter router = GoRouter(
-    routes: [$splashRoute, $loginRoute, $homeRoute],
-    initialLocation: SplashRoute().location,
-    navigatorKey: navigatorKey,
-  );
+  MobileAppRouter(this.routes, this.initialRoute)
+    : router = GoRouter(
+        routes: routes,
+        initialLocation: initialRoute,
+        navigatorKey: navigatorKey,
+      );
+
+  final List<RouteBase> routes;
+  final String initialRoute;
+  final GoRouter router;
 
   static final GlobalKey<NavigatorState> navigatorKey =
       GlobalKey<NavigatorState>();
