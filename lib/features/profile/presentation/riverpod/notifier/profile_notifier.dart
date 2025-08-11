@@ -1,8 +1,7 @@
 import 'package:job_assistant_clean/app/mobile/presentation/routing/providers/router_provider.dart';
-import 'package:job_assistant_clean/core/auth/domain/usecases/sign_out_usecase.dart';
-import 'package:job_assistant_clean/core/shared/di/ref_inject.dart';
+import 'package:job_assistant_clean/core/auth/di/auth_module.dart';
 import 'package:job_assistant_clean/features/login/presentation/routing/login_route.dart';
-import 'package:job_assistant_clean/features/profile/domain/usecase/get_profile_usecase.dart';
+import 'package:job_assistant_clean/features/profile/di/profile_module.dart';
 import 'package:job_assistant_clean/features/profile/presentation/riverpod/states/profile_state.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -12,7 +11,7 @@ part 'profile_notifier.g.dart';
 class ProfileNotifier extends _$ProfileNotifier {
   @override
   Future<ProfileState> build() async {
-    final (profile, error) = await ref.usecase<GetProfileUsecase>()();
+    final (profile, error) = await ref.read(getProfileUsecaseProvider)();
     if (error != null) {
       throw error;
     }
@@ -20,7 +19,7 @@ class ProfileNotifier extends _$ProfileNotifier {
   }
 
   Future<void> logout() async {
-    ref.usecase<SignOutUsecase>()();
+    ref.read(signOutUsecaseProvider)();
     ref.read(routerProvider).go(LoginRoute().location);
   }
 }

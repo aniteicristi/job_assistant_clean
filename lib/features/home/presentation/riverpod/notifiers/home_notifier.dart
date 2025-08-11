@@ -1,5 +1,4 @@
-import 'package:job_assistant_clean/core/auth/domain/usecases/sign_out_usecase.dart';
-import 'package:job_assistant_clean/core/shared/di/ref_inject.dart';
+import 'package:job_assistant_clean/core/auth/di/auth_module.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'home_notifier.g.dart';
@@ -15,5 +14,5 @@ class HomeNotifier extends _$HomeNotifier {
     state = index;
   }
 
-  void logout() => ref.usecase<SignOutUsecase>().call();
+  void logout() => ref.read(signOutUsecaseProvider).call();
 }

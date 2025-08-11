@@ -1,16 +1,21 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:injectable/injectable.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+part 'firebase_module.g.dart';
 
-@module
-abstract class FirebaseModule {
-  @preResolve
-  Future<FirebaseApp> get firebaseApp => Firebase.initializeApp();
+@Riverpod(keepAlive: true)
+FirebaseAuth firebaseAuth(Ref ref) {
+  return FirebaseAuth.instance;
+}
 
-  @lazySingleton
-  FirebaseAuth get firebaseAuth => FirebaseAuth.instance;
+@Riverpod(keepAlive: true)
+Future<FirebaseApp> firebaseApp(Ref ref) async {
+  return await Firebase.initializeApp();
+}
 
-  @lazySingleton
-  FirebaseFirestore get firebaseFirestore => FirebaseFirestore.instance;
+@Riverpod(keepAlive: true)
+FirebaseFirestore firebaseFirestore(Ref ref) {
+  return FirebaseFirestore.instance;
 }

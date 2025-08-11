@@ -9,7 +9,7 @@ import 'package:job_assistant_clean/core/auth/data/models/enums/firebase_auth_er
 class FirebaseAuthRepository implements AuthRepository {
   final FirebaseAuth _firebaseAuth;
 
-  FirebaseAuthRepository() : _firebaseAuth = FirebaseAuth.instance;
+  FirebaseAuthRepository(this._firebaseAuth);
 
   @override
   Future<Result<AuthenticationStatusEntity, AppError>> passwordSignIn(
